@@ -1,0 +1,143 @@
+~~ 자바스크립트 기초 복습 ~~
+
+변수 선언 시 변하지 않는 값 const, 변할 수 있는 값 let로 선언
+문자열 표현시 작은따옴표나 큰따옴표, 백틱을 사용하나 문자열 + 변수 형태의 경우 백틱 사용함
+
+alert() -- 경고창 메세지 띄움 (확인 버튼만 있음)
+prompt() -- 사용자에게 메세지를 보여주고 값을 입력받음
+prompt('예약일을 입력하세요.', '2025-11-') 형태로 두번째 인수를 넣어주면 디폴트 값 제공 가능함/ prompt로 입력받은 값은 문자형임
+console.log() -- 페이지 화면에 표시함
+confirm() -- alert()와 같은 역할이나, 취소 버튼도 띄움 (확인은 true, 취소는 false값 반환함)
+
+형변환
+Sring() -- 문자열로 변환
+Number() -- 숫자형으로 변환 / true, false null, undefined는 순서대로 1과 0, 0,NaN/ 만약 문자가 들어있다면 NaN 반환
+Boolean() - 불타입으로 변환false는 숫자 0, 빈 문자열 "", null, undefined, NaN, 나머지는 전부 true임!!
+
+연산자
+산술연산자는 설명생략 +,-,/,*,*,%(나머지)
+비교연산자는 불타입으로 반환됨
+== 는 동등연산자, === 는 일치 연산자로 타입까지 비교함
+const a = 1;
+const b = "1";
+console.lod(a == b) // true
+console.lod(a === b) // false
+
+이런 불값은 조건문으로 활용 가능
+if, else if, else ~~ 설명 생략!
+
+논리연산자
+|| Or, && and, ! not 연산자 
+or는 첫번째 true를 발견하는 즉시 멈춤
+and는 첫번째 false를 발견하는 즉시 멈춤
+여기에도 우선순위가 있음! and가 or보다 우선임! 고로 논리연산자 중첩시 괄호 사용 중요함
+
+OR
+이름이 Tom이거나, 성인이면 통과
+
+const name = "Tom";
+const age = 25;
+
+if(name === 'Tom'|| age > 19){
+  console.log('통과!');
+}
+
+AND
+이름이 Mike이거나, 성인이면 통과
+
+const name = "Mike";
+const age = 35;
+
+if(name === 'Mike'&& age > 19){
+  console.log('통과!');
+} else {
+  console.log('돌아가!')
+
+NOT
+나이를 입력받아 성인이 아니면 돌아가..
+
+const age = prompt('나이를 입력하쇼')
+const isAdult = age > 19
+
+if(!isAdult){
+  console.log('돌아가!')
+}
+
+반복문 
+for, while, do while, switch(모든 스위치문은 if else로 가능) 설명생략함
+
+함수
+function 함수명 (매개변수) {
+  기능          
+}        <------- 이런 형태임!
+
+ex) 매개변수 있는 함수
+function sayHello(){
+  const msg = `Hello, ${name}`;
+  console.log(msg)
+}
+sayHello('Mike');    // "Helo, Mike"
+
+ex) return으로 값 반환 // return문이 없으면 undefined 반환
+function add(num1, num2) {
+  return num1 + num2
+}
+const result = add(2,3)
+console.log(result)
+
+화살표 함수
+화살표 함수란 함수를 더 짧고 간결하세 쓰기 위한 자바스크립트 문법임
+그리고 this의 혼란을 막아줌! (화살표 함수에서 this를 사용하면 외부 전역 this를 가져옴)
+
+// 숫자를 받아 제곱을 반환하는 함수
+const square = (x) => {
+  return x * x;
+};
+
+매개변수 x가 하나이므로 괄호 생략가능~! 
+그리고 함수의 내용이 return 한 줄 일때 {} 중괄호와 return 생략 가능
+
+const square = x => x * x;
+
+
+객체 (Object)
+const superman = {
+  name : 'clark',
+  age: 33
+}      name: name, age: age 같은 경우 name, age로 축약가능
+
+객체에 대한 추가, 접근은 점과 괄호를 통해 가능
+superman.name // 'clark'
+superman['age'] // 33  
+superman.gender = 'male'
+
+삭제는 delete 키워드를 통해서 가능함!
+delete superman.gender
+
+
+배열 (Array)
+순서가 있는 리스트
+배열은 문자 뿐만 아니라 숫자, 객체, 함수 등도 포함할 수 있음
+. length: 배열의 길이
+push(): 배열 끝에 추가
+pop() 배열 끝 요소 제거
+shift(), unshift(): 베열 앞에 제거/ 추가
+
+배열을 쓰는 가장 큰 이유는 반복문 사용하기 위함임
+for, for of
+
+let days = ["mon", "tue", "wed"];
+
+day.push("thu"); // ["mon", "tue", "wed", "tue"];
+days.unshift("sun"); //["sun", "mon", "tue", "wed", "tue"];
+
+//for
+for (let index = 0; index < days.length; index++) {
+  console.log(days[index])
+}
+
+//for of
+for (let x of days) {
+ console.log(x);
+}
+
